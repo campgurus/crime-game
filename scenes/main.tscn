@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://vm2aikxvms6u"]
+
+[ext_resource type="Script" uid="uid://5nkejikfqcap" path="res://scripts/game.gd" id="1_o5qli"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5qli"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.11764706, 0.11764706, 0.1882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7882353, 0.65882355, 0.29803923, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_size = 8
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sgp6g"]
+font_size = 22
+
+[node name="Main" type="Control" unique_id=1237005874]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o5qli")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2144946605]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.101960786, 0.18039216, 1)
+
+[node name="StatsBar" type="HBoxContainer" parent="." unique_id=2038990384]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="MoneyLabel" type="Label" parent="StatsBar" unique_id=95263277]
+layout_mode = 2
+text = "Money: $2400"
+
+[node name="DaysLabel" type="Label" parent="StatsBar" unique_id=418529257]
+layout_mode = 2
+text = "Day: 1"
+
+[node name="StressLabel" type="Label" parent="StatsBar" unique_id=1419101894]
+layout_mode = 2
+text = "Stress: 10"
+
+[node name="CardPanel" type="Panel" parent="." unique_id=1600325813]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -124.0
+offset_right = 194.0
+offset_bottom = 226.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o5qli")
+
+[node name="MarginContainer" type="MarginContainer" parent="CardPanel" unique_id=1886588898]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="CardContent" type="VBoxContainer" parent="CardPanel/MarginContainer" unique_id=1515196252]
+layout_mode = 2
+
+[node name="CardTitle" type="Label" parent="CardPanel/MarginContainer/CardContent" unique_id=1195142561]
+layout_mode = 2
+text = "Past Due Notice"
+label_settings = SubResource("LabelSettings_sgp6g")
+
+[node name="CardBody" type="Label" parent="CardPanel/MarginContainer/CardContent" unique_id=1228870313]
+layout_mode = 2
+text = "Your landlord slides a notice under your door. Three months behind. You have one week before eviction proceedings begin."
+autowrap_mode = 2
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="." unique_id=991059743]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Choice1" type="Button" parent="ChoicesContainer" unique_id=1899691658]
+layout_mode = 2
+text = "Promise to pay next week."
+
+[node name="Choice2" type="Button" parent="ChoicesContainer" unique_id=1771319926]
+layout_mode = 2
+text = "Ask a friend to cover you"
+
+[node name="Choice3" type="Button" parent="ChoicesContainer" unique_id=1962505407]
+layout_mode = 2
+text = "Ignore it and hope for the best"
