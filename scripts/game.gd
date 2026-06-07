@@ -200,9 +200,9 @@ func apply_effects(effects):
 				player["flags"].erase(value)
 
 func update_stats_display():
-	money_label.text = "Money: $" + str(player["money"])
-	stress_label.text = "Stress: " + str(player["stress"])
-	days_label.text = "Day: " + str(player["days"])
+	money_label.text = "$ " + str(int(player["money"]))
+	stress_label.text = "Stress  " + str(int(player["stress"])) + " / 100"
+	days_label.text = "Day  " + str(player["days"])
 
 func check_endings():
 	if "got_job" in player["flags"] and player["days"] >= 35:
