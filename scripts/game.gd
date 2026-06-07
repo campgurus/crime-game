@@ -24,10 +24,12 @@ var ending_mode = false
 
 var card_title: Label
 var card_body: Label
+var portrait: TextureRect
 
 func _ready():
 	card_title = find_child("CardTitle")
 	card_body = find_child("CardBody")
+	portrait = find_child("Portrait")
 	load_events()
 	connect_buttons()
 	show_intro()
@@ -127,9 +129,23 @@ func check_conditions(conditions):
 					return false
 	return true
 
+func set_portrait(character: String):
+	if portrait == null:
+		return
+	if character == "":
+		portrait.visible = false
+		return
+	var texture = load("res://assets/" + character + ".jpg")
+	if texture:
+		portrait.texture = texture
+		portrait.visible = true
+	else:
+		portrait.visible = false
+
 func display_event(event):
 	card_title.text = event["title"]
 	card_body.text = event["body"]
+	set_portrait(event.get("character", ""))
 
 	var is_ending = event.get("is_ending", false)
 	ending_mode = is_ending

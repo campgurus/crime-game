@@ -18,11 +18,11 @@
   {
     "id": "job_search",
     "title": "The Search Begins",
-    "body": "You update your resume for the first time in years. The skills section feels dated. You apply to twelve positions in one afternoon, but most feel like long shots. The severance gives you runway — but not much.",
+    "body": "You update your resume for the first time in years. The skills section feels dated. You apply to twelve positions in one afternoon, but most feel like long shots. The severance gives you runway - but not much.",
     "conditions": {"flags_has": "lost_job", "flags_not": "applied_jobs"},
     "choices": [
       {
-        "text": "Apply broadly — quantity over quality",
+        "text": "Apply broadly - quantity over quality",
         "effects": {"stress": 5, "flags_add": "applied_jobs"}
       },
       {
@@ -38,7 +38,7 @@
     "conditions": {"flags_has": "lost_job", "days_gte": 2},
     "choices": [
       {
-        "text": "Get up and make a plan — lists, spreadsheets, something",
+        "text": "Get up and make a plan - lists, spreadsheets, something",
         "effects": {"stress": -5, "flags_add": "made_plan"}
       },
       {
@@ -65,8 +65,9 @@
   },
   {
     "id": "mom_calls",
+    "character": "mom",
     "title": "Mom Calls",
-    "body": "Your mother calls. She heard through someone — you're not sure who — that you lost the job. She doesn't say much. Just asks if you're eating. If you're okay. There's a long pause where she's waiting for you to ask for help.",
+    "body": "Your mother calls. She heard through someone - you're not sure who - that you lost the job. She doesn't say much. Just asks if you're eating. If you're okay. There's a long pause where she's waiting for you to ask for help.",
     "conditions": {"flags_has": "lost_job", "days_gte": 5},
     "choices": [
       {
@@ -74,29 +75,31 @@
         "effects": {"stress": 10, "flags_add": "lied_to_mom"}
       },
       {
-        "text": "Be honest — tell her how bad it actually is",
+        "text": "Be honest - tell her how bad it actually is",
         "effects": {"stress": -15, "flags_add": "told_mom_truth", "flags_add": "family_knows"}
       }
     ]
   },
   {
     "id": "friend_loan",
-    "title": "Marcus Calls",
-    "body": "Your old friend Marcus calls to check in. He works in finance now. He can tell something is wrong just from your voice. He offers to lend you money — no questions asked.",
-    "conditions": {"flags_has": "lost_job", "flags_not": "borrowed_from_marcus", "days_gte": 5},
+    "character": "marco",
+    "title": "Marco Calls",
+    "body": "Your old friend Marco calls to check in. He works in finance now. He can tell something is wrong just from your voice. He offers to lend you money - no questions asked.",
+    "conditions": {"flags_has": "lost_job", "flags_not": "borrowed_from_marco", "days_gte": 5},
     "choices": [
       {
-        "text": "Accept — you need it",
-        "effects": {"money": 800, "stress": -10, "flags_add": "borrowed_from_marcus"}
+        "text": "Accept - you need it",
+        "effects": {"money": 800, "stress": -10, "flags_add": "borrowed_from_marco"}
       },
       {
-        "text": "Decline — you'll figure it out yourself",
-        "effects": {"stress": 5, "reputation": 5, "flags_add": "declined_marcus"}
+        "text": "Decline - you'll figure it out yourself",
+        "effects": {"stress": 5, "reputation": 5, "flags_add": "declined_marco"}
       }
     ]
   },
   {
     "id": "rent_due",
+    "character": "landlord",
     "title": "First of the Month",
     "body": "Rent is due. $1,200. Your landlord isn't unreasonable, but he runs a tight operation. You've always paid on time before. Until now.",
     "conditions": {"flags_has": "lost_job", "days_gte": 7},
@@ -118,7 +121,7 @@
   {
     "id": "old_colleague_tip",
     "title": "A Lead",
-    "body": "An email from Priya, a former colleague. She heard you left and wanted to reach out — she knows someone at a logistics firm hiring for your kind of role. It's not glamorous, but the pay is decent and they move fast.",
+    "body": "An email from Priya, a former colleague. She heard you left and wanted to reach out - she knows someone at a logistics firm hiring for your kind of role. It's not glamorous, but the pay is decent and they move fast.",
     "conditions": {"flags_has": "lost_job", "days_gte": 8, "flags_not": "applied_jobs"},
     "choices": [
       {
@@ -126,7 +129,7 @@
         "effects": {"stress": -5, "reputation": 5, "flags_add": "applied_jobs", "flags_add": "had_referral"}
       },
       {
-        "text": "Hold off — you're looking for something better",
+        "text": "Hold off - you're looking for something better",
         "effects": {"stress": 5}
       }
     ]
@@ -138,7 +141,7 @@
     "conditions": {"money_lte": 1500, "flags_not": "pawned_stuff"},
     "choices": [
       {
-        "text": "Sell the TV and laptop — keep the guitar",
+        "text": "Sell the TV and laptop - keep the guitar",
         "effects": {"money": 320, "stress": 10, "flags_add": "pawned_stuff"}
       },
       {
@@ -150,11 +153,11 @@
   {
     "id": "unexpected_medical",
     "title": "The ER",
-    "body": "A tooth that's been bothering you for months becomes an emergency. The walk-in clinic refers you to a specialist. The bill — even with your lapsed insurance — is $340. There's no negotiating.",
+    "body": "A tooth that's been bothering you for months becomes an emergency. The walk-in clinic refers you to a specialist. The bill - even with your lapsed insurance - is $340. There's no negotiating.",
     "conditions": {"flags_has": "lost_job", "days_gte": 6},
     "choices": [
       {
-        "text": "Pay it — health comes first",
+        "text": "Pay it - health comes first",
         "effects": {"money": -340, "stress": 10}
       },
       {
@@ -170,11 +173,11 @@
     "conditions": {"flags_has": "applied_jobs", "flags_not": "driving_gigs"},
     "choices": [
       {
-        "text": "Do it — any income helps",
+        "text": "Do it - any income helps",
         "effects": {"money": 350, "stress": 10, "flags_add": "driving_gigs"}
       },
       {
-        "text": "This is beneath what you were doing — keep looking",
+        "text": "This is beneath what you were doing - keep looking",
         "effects": {"stress": 5, "flags_add": "refused_gig"}
       }
     ]
@@ -182,21 +185,22 @@
   {
     "id": "interview_call",
     "title": "A Callback",
-    "body": "One of the companies called back. It's not your dream job — a step down from where you were — but it's a real opportunity with steady pay.",
+    "body": "One of the companies called back. It's not your dream job - a step down from where you were - but it's a real opportunity with steady pay.",
     "conditions": {"flags_has": "applied_jobs", "days_gte": 10, "flags_not": "had_interview"},
     "choices": [
       {
-        "text": "Prepare seriously — research the company, practice answers",
+        "text": "Prepare seriously - research the company, practice answers",
         "effects": {"stress": 5, "reputation": 5, "flags_add": "had_interview", "flags_add": "prepared_well"}
       },
       {
-        "text": "Go in cold — you've done this before",
+        "text": "Go in cold - you've done this before",
         "effects": {"flags_add": "had_interview"}
       }
     ]
   },
   {
     "id": "landlord_warning",
+    "character": "landlord",
     "title": "Formal Notice",
     "body": "A letter slides under your door. Your landlord has filed a formal late notice. You have 14 days to pay the outstanding balance or vacate the premises.",
     "conditions": {"flags_has": "rent_late", "days_gte": 12},
@@ -210,7 +214,7 @@
         "effects": {"stress": 5, "flags_add": "fighting_eviction"}
       },
       {
-        "text": "Ignore it — you need that money for food",
+        "text": "Ignore it - you need that money for food",
         "effects": {"stress": 20, "flags_add": "eviction_imminent"}
       }
     ]
@@ -222,7 +226,7 @@
     "conditions": {"money_lte": 1200, "flags_not": "fixed_car", "flags_not": "sold_car"},
     "choices": [
       {
-        "text": "Pay for the repair — you need the car",
+        "text": "Pay for the repair - you need the car",
         "effects": {"money": -480, "stress": 15, "flags_add": "fixed_car"}
       },
       {
@@ -237,6 +241,7 @@
   },
   {
     "id": "sketchy_offer",
+    "character": "danny",
     "title": "Danny Has an Idea",
     "body": "You run into Danny, a former coworker who left under unclear circumstances two years ago. He's driving a new car. Over coffee, he vaguely mentions he knows people who need someone 'good with numbers and trustworthy.' The money, he says, is serious.",
     "conditions": {"days_gte": 14, "flags_not": "refused_danny", "flags_not": "accepted_danny"},
@@ -253,8 +258,9 @@
   },
   {
     "id": "first_scam",
+    "character": "vera",
     "title": "The Operation",
-    "body": "Danny introduces you to Vera. She runs a billing fraud operation — fake invoices, legitimate-looking shell companies. Your job is to process the paperwork. It doesn't feel real. The first envelope has $1,400 in it.",
+    "body": "Danny introduces you to Vera. She runs a billing fraud operation - fake invoices, legitimate-looking shell companies. Your job is to process the paperwork. It doesn't feel real. The first envelope has $1,400 in it.",
     "conditions": {"flags_has": "accepted_danny", "flags_not": "did_first_scam", "flags_not": "refused_crime"},
     "choices": [
       {
@@ -262,13 +268,14 @@
         "effects": {"money": 1400, "stress": 25, "reputation": -15, "flags_add": "did_first_scam"}
       },
       {
-        "text": "Back out — this isn't who you are",
+        "text": "Back out - this isn't who you are",
         "effects": {"stress": 10, "reputation": 5, "flags_add": "refused_crime"}
       }
     ]
   },
   {
     "id": "vera_explains",
+    "character": "vera",
     "title": "How It Works",
     "body": "Vera explains more over the phone. The operation is careful. They've been running for three years without a problem. Everyone keeps their head down, takes their cut, doesn't ask questions. She makes it sound almost boring.",
     "conditions": {"flags_has": "did_first_scam", "flags_not": "vera_explained"},
@@ -285,8 +292,9 @@
   },
   {
     "id": "loyalty_test",
+    "character": "vera",
     "title": "The Test",
-    "body": "Vera asks you to do something small but concrete — hand-deliver a package across town, no questions. It's not dangerous, she says. It's about trust. There's $300 in it.",
+    "body": "Vera asks you to do something small but concrete - hand-deliver a package across town, no questions. It's not dangerous, she says. It's about trust. There's $300 in it.",
     "conditions": {"flags_has": "did_first_scam", "flags_not": "passed_loyalty_test", "flags_not": "failed_loyalty_test", "days_gte": 20},
     "choices": [
       {
@@ -298,7 +306,7 @@
         "effects": {"stress": 25, "reputation": -5, "flags_add": "failed_loyalty_test"}
       },
       {
-        "text": "Refuse — this is getting too real",
+        "text": "Refuse - this is getting too real",
         "effects": {"stress": 10, "reputation": 5, "flags_add": "left_crime", "flags_add": "failed_loyalty_test"}
       }
     ]
@@ -315,7 +323,7 @@
       },
       {
         "text": "Negotiate the salary before accepting",
-        "effects": {"stress": 5, "reputation": 5, "flags_add": "got_job", "money": 2400}
+        "effects": {"money": 2400, "stress": 5, "reputation": 5, "flags_add": "got_job"}
       },
       {
         "text": "Ask for a few days to think about it",
@@ -325,6 +333,7 @@
   },
   {
     "id": "police_visit",
+    "character": "reyes",
     "title": "Detective Reyes",
     "body": "A plain-clothes detective comes to your door. Detective Reyes. She's polite, almost casual. Someone in the building reported unusual visitors. She hands you a card. 'If you see anything, give me a call.' She holds eye contact a beat too long.",
     "conditions": {"flags_has": "did_first_scam", "days_gte": 20},
@@ -334,19 +343,20 @@
         "effects": {"stress": 20, "flags_add": "police_aware"}
       },
       {
-        "text": "Take her card seriously — maybe it's time to stop",
+        "text": "Take her card seriously - maybe it's time to stop",
         "effects": {"stress": 15, "flags_add": "police_aware", "flags_add": "considering_exit"}
       }
     ]
   },
   {
     "id": "deeper_in",
+    "character": "vera",
     "title": "Vera Wants More",
-    "body": "Vera calls with a bigger job. More paperwork, more risk, more money — $4,000. She says you've proved yourself. She says this is an opportunity. She says it like she's doing you a favor.",
+    "body": "Vera calls with a bigger job. More paperwork, more risk, more money - $4,000. She says you've proved yourself. She says this is an opportunity. She says it like she's doing you a favor.",
     "conditions": {"flags_has": "passed_loyalty_test", "flags_not": "went_deeper", "flags_not": "left_crime", "days_gte": 24},
     "choices": [
       {
-        "text": "Go deeper — the money changes everything",
+        "text": "Go deeper - the money changes everything",
         "effects": {"money": 4000, "stress": 30, "reputation": -20, "flags_add": "went_deeper"}
       },
       {
@@ -357,8 +367,9 @@
   },
   {
     "id": "crew_introduction",
+    "character": "vera",
     "title": "The Room",
-    "body": "Vera introduces you to the others. There are five of them. They're ordinary-looking people — a former accountant, a woman who used to work in insurance. Nobody uses last names. The money on the table is real.",
+    "body": "Vera introduces you to the others. There are five of them. They're ordinary-looking people - a former accountant, a woman who used to work in insurance. Nobody uses last names. The money on the table is real.",
     "conditions": {"flags_has": "went_deeper", "flags_not": "met_crew"},
     "choices": [
       {
@@ -373,12 +384,13 @@
   },
   {
     "id": "job_goes_wrong",
+    "character": "vera",
     "title": "Something Goes Wrong",
     "body": "A transfer that was supposed to be invisible gets flagged. Nobody knows who talked, or if it was just bad luck. Vera is calm on the phone but her voice has an edge you haven't heard before. She tells you to sit tight and talk to no one.",
     "conditions": {"flags_has": "went_deeper", "days_gte": 28, "flags_not": "job_went_wrong"},
     "choices": [
       {
-        "text": "Do exactly what she says — sit tight",
+        "text": "Do exactly what she says - sit tight",
         "effects": {"stress": 25, "flags_add": "job_went_wrong"}
       },
       {
@@ -389,40 +401,42 @@
   },
   {
     "id": "informant_offer",
+    "character": "reyes",
     "title": "Reyes Makes Her Move",
-    "body": "Detective Reyes calls you. She knows more than you thought she did. She isn't threatening — she's offering. Cooperate, give her names and details, and she can make your involvement disappear. 'I'm not interested in you,' she says. 'I'm interested in Vera.'",
+    "body": "Detective Reyes calls you. She knows more than you thought she did. She isn't threatening - she's offering. Cooperate, give her names and details, and she can make your involvement disappear. 'I'm not interested in you,' she says. 'I'm interested in Vera.'",
     "conditions": {"flags_has": "police_aware", "flags_not": "became_informant", "flags_not": "refused_informant", "days_gte": 26},
     "choices": [
       {
-        "text": "Take the deal — give her what she needs",
+        "text": "Take the deal - give her what she needs",
         "effects": {"stress": -10, "reputation": -20, "flags_add": "became_informant"}
       },
       {
-        "text": "Hang up — you're not a rat",
+        "text": "Hang up - you're not a rat",
         "effects": {"stress": 25, "flags_add": "refused_informant"}
       }
     ]
   },
   {
-    "id": "marcus_distance",
-    "title": "Marcus Goes Quiet",
-    "body": "Marcus hasn't returned your last three calls. You see on social media he's fine — doing well, actually. He's just not calling you back. The loan sits between you like a wall.",
-    "conditions": {"flags_has": "borrowed_from_marcus", "days_gte": 21},
+    "id": "marco_distance",
+    "character": "marco",
+    "title": "Marco Goes Quiet",
+    "body": "Marco hasn't returned your last three calls. You see on social media he's fine - doing well, actually. He's just not calling you back. The loan sits between you like a wall.",
+    "conditions": {"flags_has": "borrowed_from_marco", "days_gte": 21},
     "choices": [
       {
-        "text": "Send him a message — acknowledge the awkwardness",
-        "effects": {"stress": 5, "flags_add": "addressed_marcus"}
+        "text": "Send him a message - acknowledge the awkwardness",
+        "effects": {"stress": 5, "flags_add": "addressed_marco"}
       },
       {
         "text": "Leave it. Some friendships don't survive hard times.",
-        "effects": {"stress": 10, "reputation": -5, "flags_add": "lost_marcus"}
+        "effects": {"stress": 10, "reputation": -5, "flags_add": "lost_marco"}
       }
     ]
   },
   {
     "id": "first_day_job",
     "title": "First Day",
-    "body": "You show up early. The office is smaller than your old one. The people seem fine — a little younger than you, mostly. Someone shows you to your desk. There's a plant on it that the last person left behind. You water it.",
+    "body": "You show up early. The office is smaller than your old one. The people seem fine - a little younger than you, mostly. Someone shows you to your desk. There's a plant on it that the last person left behind. You water it.",
     "conditions": {"flags_has": "got_job", "flags_not": "started_job"},
     "choices": [
       {
@@ -437,6 +451,7 @@
   },
   {
     "id": "family_dinner",
+    "character": "mom",
     "title": "Sunday Dinner",
     "body": "Your mother insists on Sunday dinner. You go. Your sister is there. Nobody mentions the job directly, but it hangs over the table all evening. At one point your mother presses cash into your hand when nobody is looking. $200.",
     "conditions": {"flags_has": "family_knows", "flags_not": "had_family_dinner"},
@@ -446,24 +461,25 @@
         "effects": {"money": 200, "stress": -5, "flags_add": "had_family_dinner"}
       },
       {
-        "text": "Give it back — you're fine",
+        "text": "Give it back - you're fine",
         "effects": {"stress": 10, "reputation": 5, "flags_add": "had_family_dinner"}
       }
     ]
   },
   {
-    "id": "repay_marcus",
+    "id": "repay_marco",
+    "character": "marco",
     "title": "Paying It Back",
-    "body": "First paycheck. Not much after expenses, but enough. You transfer $400 to Marcus with a short message: 'First installment. More coming.' He replies within minutes — just a thumbs up. It's not nothing.",
-    "conditions": {"flags_has": "got_job", "flags_has": "borrowed_from_marcus", "flags_not": "repaid_marcus"},
+    "body": "First paycheck. Not much after expenses, but enough. You transfer $400 to Marco with a short message: 'First installment. More coming.' He replies within minutes - just a thumbs up. It's not nothing.",
+    "conditions": {"flags_has": "got_job", "flags_has": "borrowed_from_marco", "flags_not": "repaid_marco"},
     "choices": [
       {
         "text": "Send the money and leave it at that",
-        "effects": {"money": -400, "stress": -10, "reputation": 10, "flags_add": "repaid_marcus"}
+        "effects": {"money": -400, "stress": -10, "reputation": 10, "flags_add": "repaid_marco"}
       },
       {
         "text": "Send it and ask if you can talk",
-        "effects": {"money": -400, "stress": -5, "reputation": 15, "flags_add": "repaid_marcus", "flags_add": "reconnected_marcus"}
+        "effects": {"money": -400, "stress": -5, "reputation": 15, "flags_add": "repaid_marco", "flags_add": "reconnected_marco"}
       }
     ]
   },
@@ -490,11 +506,11 @@
   {
     "id": "things_looking_up",
     "title": "A Tuesday",
-    "body": "Nothing dramatic happens. You wake up, go to work, do your job. On the way home you pick up groceries with actual money — not scraping. You sit at your table and eat a real meal. It's quiet. It's almost okay.",
+    "body": "Nothing dramatic happens. You wake up, go to work, do your job. On the way home you pick up groceries with actual money - not scraping. You sit at your table and eat a real meal. It's quiet. It's almost okay.",
     "conditions": {"flags_has": "started_job", "days_gte": 28, "flags_not": "had_good_day"},
     "choices": [
       {
-        "text": "Let yourself feel it — things are actually improving",
+        "text": "Let yourself feel it - things are actually improving",
         "effects": {"stress": -20, "flags_add": "had_good_day"}
       },
       {
@@ -506,7 +522,7 @@
   {
     "id": "ending_recovery",
     "title": "Stable Ground",
-    "body": "It took longer than you thought. The months were harder than you admitted. But you made it back — not to where you were, exactly, but somewhere solid. The bills are paid. The stress is a dull ache now instead of a scream.\n\nYou don't talk much about those weeks. You're not sure you fully understand them yourself.",
+    "body": "It took longer than you thought. The months were harder than you admitted. But you made it back - not to where you were, exactly, but somewhere solid. The bills are paid. The stress is a dull ache now instead of a scream.\n\nYou don't talk much about those weeks. You're not sure you fully understand them yourself.",
     "conditions": {},
     "is_ending": true,
     "choices": []
@@ -514,7 +530,7 @@
   {
     "id": "ending_redemption",
     "title": "Out Clean",
-    "body": "You walked away from something that could have swallowed you whole. It cost you — the stress, the sleep, the way you look at yourself in the mirror. But you found your way back to legal ground and then, slowly, to something like stability.\n\nNot everyone who goes in comes out. You did.",
+    "body": "You walked away from something that could have swallowed you whole. It cost you - the stress, the sleep, the way you look at yourself in the mirror. But you found your way back to legal ground and then, slowly, to something like stability.\n\nNot everyone who goes in comes out. You did.",
     "conditions": {},
     "is_ending": true,
     "choices": []
@@ -522,7 +538,7 @@
   {
     "id": "ending_arrested",
     "title": "The Morning Visit",
-    "body": "They come early. Two cars. Detective Reyes isn't one of them — she's too senior for this part. They're professional and efficient. You already knew this was coming. Maybe that's the strangest part.\n\nThe operation is dismantled. Vera disappears before anyone can find her. You are not so lucky.",
+    "body": "They come early. Two cars. Detective Reyes isn't one of them - she's too senior for this part. They're professional and efficient. You already knew this was coming. Maybe that's the strangest part.\n\nThe operation is dismantled. Vera disappears before anyone can find her. You are not so lucky.",
     "conditions": {},
     "is_ending": true,
     "choices": []
@@ -538,7 +554,7 @@
   {
     "id": "ending_crime_boss",
     "title": "The New Normal",
-    "body": "You kept going when others stopped. You learned the operation from the inside, took on more, made yourself indispensable. Vera trusts you now — as much as she trusts anyone.\n\nYou haven't thought about your old job in weeks. The money is real. So is everything else that comes with it. You try not to think too far ahead.",
+    "body": "You kept going when others stopped. You learned the operation from the inside, took on more, made yourself indispensable. Vera trusts you now - as much as she trusts anyone.\n\nYou haven't thought about your old job in weeks. The money is real. So is everything else that comes with it. You try not to think too far ahead.",
     "conditions": {},
     "is_ending": true,
     "choices": []
